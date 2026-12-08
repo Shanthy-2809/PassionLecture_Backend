@@ -10,7 +10,11 @@ const password = () => vine.string().minLength(8).maxLength(32)
  * Validator to use when performing self-signup
  */
 export const signupValidator = vine.create({
-  fullName: vine.string().nullable(),
+  fullName: vine.string().trim().maxLength(255).nullable().optional(),
+  pseudo: vine.string().trim().minLength(2).maxLength(80).unique({
+    table: 'users',
+    column: 'pseudo',
+  }),
   email: email().unique({ table: 'users', column: 'email' }),
   password: password(),
   passwordConfirmation: password().sameAs('password'),

@@ -32,8 +32,86 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class BookSchema extends BaseModel {
+  static $columns = ['coverImage', 'createdAt', 'editorName', 'extract', 'genreId', 'id', 'numberOfPages', 'releaseYear', 'summary', 'title', 'updatedAt', 'userId', 'writerName', 'writerSurname'] as const
+  $columns = BookSchema.$columns
+  @column()
+  declare coverImage: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare editorName: string
+  @column()
+  declare extract: string
+  @column()
+  declare genreId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare numberOfPages: number
+  @column()
+  declare releaseYear: number
+  @column()
+  declare summary: string
+  @column()
+  declare title: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+  @column()
+  declare writerName: string
+  @column()
+  declare writerSurname: string
+}
+
+export class CommentSchema extends BaseModel {
+  static $columns = ['body', 'bookId', 'createdAt', 'id', 'userId'] as const
+  $columns = CommentSchema.$columns
+  @column()
+  declare body: string
+  @column()
+  declare bookId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare userId: number
+}
+
+export class GenreSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
+  $columns = GenreSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class RatingSchema extends BaseModel {
+  static $columns = ['bookId', 'createdAt', 'id', 'rating', 'updatedAt', 'userId'] as const
+  $columns = RatingSchema.$columns
+  @column()
+  declare bookId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare rating: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'pseudo', 'role', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -45,6 +123,10 @@ export class UserSchema extends BaseModel {
   declare id: number
   @column({ serializeAs: null })
   declare password: string
+  @column()
+  declare pseudo: string | null
+  @column()
+  declare role: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }

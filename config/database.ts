@@ -1,6 +1,15 @@
 import env from '#start/env'
-import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/lucid'
+import type { ConnectionOptions } from 'mysql2'
+
+const mysqlConnection = {
+  host: env.get('DB_HOST'),
+  port: env.get('DB_PORT'),
+  user: env.get('DB_USER'),
+  password: env.get('DB_PASSWORD'),
+  database: env.get('DB_DATABASE'),
+  allowPublicKeyRetrieval: true,
+} satisfies ConnectionOptions
 
 const dbConfig = defineConfig({
   /**
@@ -15,13 +24,7 @@ const dbConfig = defineConfig({
     mysql: {
       client: 'mysql2',
 
-      connection: {
-        host: env.get('DB_HOST'),
-        port: env.get('DB_PORT'),
-        user: env.get('DB_USER'),
-        password: env.get('DB_PASSWORD'),
-        database: env.get('DB_DATABASE'),
-      },
+      connection: mysqlConnection,
 
       migrations: {
         /**
