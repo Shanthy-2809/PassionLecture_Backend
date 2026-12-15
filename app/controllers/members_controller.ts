@@ -6,24 +6,22 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 export default class MembersController {
   async show({ params }: HttpContext) {
-    const member = await User.query()
-      .select('id', 'pseudo', 'created_at')
-      .where('id', params.id)
-      .firstOrFail()
-    const [books, ratings, comments] = await Promise.all([
-      Book.query().where('user_id', member.id).count('* as total').firstOrFail(),
-      Rating.query().where('user_id', member.id).count('* as total').firstOrFail(),
-      Comment.query().where('user_id', member.id).count('* as total').firstOrFail(),
-    ])
+    const member = await User.findOrFail(params.id)
+
+    const books = await Book.query().where('user_id', member.id).select('id')
+
+    const ratings = await Rating.query().where('user_id', member.id).select('id')
+
+    const comments = await Comment.query().where('user_id', member.id).select('id')
 
     return {
       data: {
         id: member.id,
         pseudo: member.pseudo ?? `Membre #${member.id}`,
         createdAt: member.createdAt.toISO(),
-        booksCount: Number(books.$extras.total),
-        ratingsCount: Number(ratings.$extras.total),
-        commentsCount: Number(comments.$extras.total),
+        booksCount: books.length,
+        ratingsCount: ratings.length,
+        commentsCount: comments.length,
       },
     }
   }
